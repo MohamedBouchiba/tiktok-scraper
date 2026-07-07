@@ -1,0 +1,16 @@
+# Sortie générée à l'exécution (médias + JSON + logs)
+output/
+
+# Environnements & caches Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# uv
+uv.lock
+
+# Divers OS / éditeurs
+.DS_Store
+Thumbs.db

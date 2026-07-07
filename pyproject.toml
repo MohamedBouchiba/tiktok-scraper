@@ -1,0 +1,34 @@
+[project]
+name = "tiktok-scraper"
+version = "0.1.0"
+description = "Scraper TikTok mono-profil → JSON structuré (profil, vidéos, métadonnées, médias, commentaires optionnels). Cœur 100 % gratuit basé sur yt-dlp."
+readme = "README.md"
+requires-python = ">=3.11"
+# --- CŒUR : strictement gratuit, sans compte/clé/proxy ---
+# Seules ces deux dépendances sont nécessaires pour profil + vidéos + métadonnées + download.
+dependencies = [
+    "yt-dlp>=2024.0",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+# --- Module commentaires (OPTIONNEL) : best-effort, isolé ---
+# Installation : `uv sync --extra comments` puis `playwright install chromium`.
+comments = [
+    "TikTokApi>=6.2",
+    "playwright>=1.40",
+    "browser-cookie3>=0.19",  # extraction auto du cookie msToken depuis le navigateur
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+# Permet `from src.models import ...` depuis tests/ sans installer le paquet.
+pythonpath = ["."]
+testpaths = ["tests"]
